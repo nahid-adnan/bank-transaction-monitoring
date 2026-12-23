@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank transaction monitoring | Review queue</title>
+    <style>
+/*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div>
+          <h1>Which customers need a closer look?</h1>
+          <p id="lead"></p>
+        </div>
+        <div>
+          <div id="hero"></div>
+          <label class="limit">Move the limit <input type="range" id="limit" min="7000" max="12000" step="250" value="10000" /></label>
+          <p class="hint"><span id="limitsay" aria-live="polite"></span> <button class="link" id="open020">Open this case →</button></p>
+        </div>
+      </div>
+    </header>
+    <div class="filters"><div class="wrap" id="bar"></div></div>
+    <main>
+      <div class="wrap">
+        <div class="row k5" id="kpis"></div>
+
+        <div class="board">
+          <section class="panel c7" id="crowdpanel">
+            <div class="top">
+              <div>
+                <h2>34 customers, one crowd</h2>
+                <p>A bigger bubble is a bigger alert. Select one to open the case.</p>
+              </div>
+              <div class="seg" id="group" role="group" aria-label="Group the bubbles">
+                <button data-g="all">Together</button><button data-g="check">By check</button><button data-g="type">By customer</button
+                ><button data-g="honest">Who is honest?</button>
+              </div>
+            </div>
+            <div id="crowd"></div>
+            <div class="key" id="crowdkey"></div>
+            <p id="say" aria-live="polite"></p>
+          </section>
+          <section class="panel c5" id="overlappanel">
+            <h2>Where the checks overlap</h2>
+            <p>Select a circle, or a link between two, to filter the page.</p>
+            <div id="overlap"></div>
+          </section>
+
+          <section class="panel c7" id="everyone">
+            <div class="top">
+              <div>
+                <h2>All 400 customers, one square each</h2>
+                <p id="squaresay" aria-live="polite"></p>
+              </div>
+              <div class="seg" id="version" role="group" aria-label="Version of the checks">
+                <button data-v="first">First version</button><button data-v="final">Final version</button>
+              </div>
+            </div>
+            <div id="squares"></div>
+            <div class="key" id="squarekey"></div>
+            <details>
+              <summary>Full comparison table</summary>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Check</th>
+                      <th class="n">Flagged</th>
+                      <th class="n">Found</th>
+                      <th class="n">Missed</th>
+                      <th class="n">False alarms</th>
+                    </tr>
+                  </thead>
+                  <tbody id="versions"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+          <section class="panel c5">
+            <div class="top">
+              <div>
+                <h2>The days behind the alerts</h2>
+                <p id="daysay" aria-live="polite"></p>
+              </div>
+              <button class="chip" id="playdays">▶ Play</button>
+            </div>
+            <div id="calendar"></div>
+            <div class="key" id="daykey"></div>
+          </section>
+        </div>
+
+        <div class="row case" id="review">
+          <section class="panel">
+            <div class="top" style="align-items: center">
+              <h2>Review queue</h2>
+              <input id="search" type="search" placeholder="Customer ID" aria-label="Find a customer" autocomplete="off" />
+            </div>
+            <p style="margin-bottom: 8px">
+              An alert is a reason to look. It is not proof. Open a customer, read the note and decide what you would do, then show the
+              answer.
+            </p>
+            <p id="count" aria-live="polite" class="count"></p>
+            <div class="scroll" tabindex="0" aria-label="Review queue table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Open</th>
+                    <th class="wide">Type</th>
+                    <th>Checks</th>
+                    <th class="n">Points</th>
+                    <th class="n">Largest alert</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="case" aria-live="polite"></section>
+        </div>
+
+        <section class="panel" id="window" style="margin-bottom: 16px">
+          <h2>How many days should the split-deposit check look back?</h2>
+          <p>Move the slider. These are the results on 20 other generated datasets, with 200 customers who split their cash.</p>
+          <div class="slider">
+            <input type="range" id="days" min="0" step="1" aria-label="Days the check looks back" />
+            <div class="stops" id="stops"></div>
+          </div>
+          <p id="verdict" aria-live="polite"></p>
+          <div class="fields">
+            <div>
+              <h3>Found, out of <span id="total"></span></h3>
+              <b id="foundn"></b>
+              <div class="dots" id="found"></div>
+            </div>
+            <div>
+              <h3>False alarms</h3>
+              <b id="falsen"></b>
+              <div class="dots" id="false"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="reportspanel" style="margin-bottom: 16px">
+          <h2>Cash reports due</h2>
+          <p>One cash transaction of $10,000 or more needs a report within 10 business days, even when nothing looks wrong.</p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th class="n">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="reports"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <details>
+          <summary>Definitions and limits</summary>
+          <p>
+            All customers and transactions are fictional. Split cash deposits: three or more deposits under $10,000 that reach $10,000 within
+            21 days and are above 1.5 times the cash the customer told the bank to expect. Money passed straight on: a transfer of $5,000 or
+            more, at least half a month of declared income, with 90% sent out within 48 hours. Quiet account: 90 days without activity, then a
+            credit of $5,000 or more. Income above profile: one month of credits above three times the declared amount and at least $5,000.
+          </p>
+          <p>
+            The suspicious patterns were planted using the same ideas as the checks, so these results show that the code works. They do not
+            show how well it would find real crime.
+          </p>
+        </details>
+      </div>
+    </footer>
+    <div id="tip" role="status"></div>
+    <script>
+/*SCRIPT*/
+    </script>
+  </body>
+</html>

@@ -4,7 +4,7 @@ import json
 from datetime import date
 from html import escape
 
-from run import ROOT, SETTINGS, fetch
+from run import FIRST_VERSION, ROOT, SETTINGS, database, fetch
 
 EXAMPLE = "C020"
 
@@ -119,10 +119,14 @@ def render(out, db, queue, alerts, reports, versions, result, key):
     with (out / "settings_test.csv").open(encoding="utf-8", newline="") as f:
         settings = [{"version": r["version"], "found": int(r["split_found"]), "missed": int(r["split_missed"]),
                      "false": int(r["split_false_alarms"])} for r in csv.DictReader(f)]
-    data = {"cases": cases, "reports": reports, "versions": versions, "settings": settings,
+    # Customers flagged by the first version only, so the page can show what the final version cleared.
+    kept = {q["customer_id"] for q in queue}
+    extra = [{"id": q["customer_id"], "segment": q["segment"]} for q in
+             fetch(database(**FIRST_VERSION), "SELECT customer_id, segment FROM review_queue ORDER BY customer_id") if q["customer_id"] not in kept]
+    data = {"cases": cases, "extra": extra, "reports": reports, "versions": versions, "settings": settings,
             "types": dict(db.execute("SELECT segment, COUNT(*) FROM customers GROUP BY segment").fetchall()),
             "customers": db.execute("SELECT COUNT(*) FROM customers").fetchone()[0],
             "transactions": db.execute("SELECT COUNT(*) FROM transactions").fetchone()[0]}
-    page = (ROOT / "template.html").read_text(encoding="utf-8")
     text = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
-    save(out / "dashboard.html", page.replace("/*DATA*/null", text))
+    page, style, script = ((ROOT / "web" / name).read_text(encoding="utf-8") for name in ("page.html", "style.css", "app.js"))
+    save(out / "dashboard.html", page.replace("/*STYLE*/", style).replace("/*SCRIPT*/", script.replace("/*DATA*/ null", text)))
