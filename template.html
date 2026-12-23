@@ -2,76 +2,176 @@
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bank transaction monitoring | Review queue</title>
 <style>
-:root{color-scheme:light;--ink:#102d42;--soft:#425d6e;--line:#d9e2e4;--in:#1f6fb5;--out:#c2521f}
-*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main,header div{max-width:1180px;padding:24px 4%;margin:auto}header{background:var(--ink);color:#fff;border-top:6px solid #5aa9e6}
-h1{font-size:clamp(25px,4.5vw,44px);letter-spacing:-.035em;line-height:1.08;margin:12px 0}h2{margin:0 0 6px;font-size:21px}p{margin:4px 0 14px}
-header p{color:#cfdee6}header small{color:#a9d4f5;letter-spacing:.09em;font-weight:bold}section,article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:17px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{padding:16px}article b{display:block;font-size:clamp(22px,3vw,31px);letter-spacing:-.03em}
-small,footer,label,summary{color:var(--soft)}button,select,input{padding:9px 12px;border:1px solid #afc2cb;background:#fff;border-radius:6px;font:inherit;color:inherit}button{cursor:pointer}
-button:hover{background:var(--ink);color:#fff}:focus-visible{outline:3px solid #5aa9e6;outline-offset:2px}input{max-width:150px}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.bar small{margin-left:auto}.scroll{max-height:330px;overflow:auto}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e9ec}th{background:#eaf0f2;position:sticky;top:0;white-space:nowrap}.n{text-align:right;white-space:nowrap}
-td button{font-weight:700;padding:4px 10px}tr.active td{background:#e6f0f9}
-#case{border-left:4px solid var(--in);padding:14px 18px;background:#f6f9fb;margin-top:16px}#case h3{margin:0 0 2px;font-size:19px}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}.note b{display:block;margin-bottom:4px}.note p{margin:3px 0}
-#plot{position:relative}#plot svg{display:block;width:100%;height:auto}#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
-#answer{margin-top:10px;font-weight:600}footer{font-size:14px;margin-bottom:20px}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}article,section{padding:12px}article{margin:0}body{font-size:15px}.wide{display:none}th,td{padding:9px 7px}}
+:root{color-scheme:dark;--bg:#071421;--panel:#0f2336;--raise:#16304a;--line:#214059;--ink:#eef5fb;--soft:#a9c0d3;--dim:#7f9ab0;
+--split:#338ced;--pass:#e76624;--quiet:#00a888;--profile:#9887ef;--gold:#ffd43b;--in:#338ced;--out:#e76624;--muted:#4b6a84}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 82% -8%,#12395c 0,transparent 70%),var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}.wrap{max-width:1400px;margin:auto;padding:0 28px}
+header{padding:38px 0 26px}.head{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+h1{font-size:clamp(32px,4.3vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:12em}
+#lead{color:var(--soft);font-size:17px;margin-top:16px}.hint{color:var(--dim);font-size:14px}
+#hero{background:none;border:0;padding:0;text-align:left;width:100%}#hero svg{display:block;width:100%;height:auto;overflow:visible}
+#hero rect{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.filters{position:sticky;top:0;z-index:5;background:#071421ee;backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.filters .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--soft);transition:.15s}
+.chip:hover{border-color:var(--soft);color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);color:#0b1b2a;border-color:var(--ink);font-weight:600}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:14px}input[type=search]{width:132px}
+.filters .end{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
+.link{background:none;border:0;color:#8cc4ff;padding:4px;text-decoration:underline;text-underline-offset:3px}
+main{padding:22px 0 10px}.row{display:grid;gap:16px;margin-bottom:16px}.k5{grid-template-columns:repeat(5,1fr)}.k3{grid-template-columns:1.15fr 1fr 1.25fr}.k2{grid-template-columns:1fr 1.25fr}.case{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
+.panel{background:linear-gradient(180deg,#122a40,var(--panel) 55%);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.panel h2{font-size:18px;letter-spacing:-.01em}.panel>p{color:var(--soft);font-size:14px;margin:2px 0 14px}
+.kpi{padding:16px 18px}.kpi small{color:var(--soft);font-size:13.5px;display:block}.kpi b{display:block;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.03em;line-height:1.15;margin-top:4px}.kpi i{font-style:normal;color:var(--dim);font-size:12.5px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;background:none;border:0;text-align:left;padding:8px 6px;border-radius:8px}.hbar:hover{background:#ffffff0a}
+.hbar .track{grid-column:1/-1;height:14px;border-radius:4px;background:#ffffff0d}.hbar .fill{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .45s cubic-bezier(.2,.7,.2,1)}.hbar b{font-weight:600}
+.off{opacity:.32}svg text{fill:var(--soft);font-size:12.5px}svg .big{fill:var(--ink);font-weight:700}
+.mark{cursor:pointer;transition:opacity .2s}.mark:hover{filter:brightness(1.18)}
+.donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px}.donut svg{width:156px;flex:none}.leg{flex:1;min-width:140px}.leg button{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:6px;border-radius:7px;text-align:left}.leg button:hover{background:#ffffff0a}.leg b{margin-left:auto}
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--soft)}.key span{display:inline-flex;align-items:center;gap:7px}
+.switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px;font-weight:600}.switch i{width:42px;height:24px;border-radius:99px;background:var(--muted);position:relative;transition:.2s}.switch i:after{content:"";position:absolute;inset:3px auto 3px 3px;width:18px;border-radius:50%;background:#fff;transition:.2s}.switch[aria-checked=true] i{background:var(--gold)}.switch[aria-checked=true] i:after{left:21px;background:#0b1b2a}
+#say{min-height:24px;font-size:15px;color:var(--ink);margin-top:10px}
+.scroll{overflow:auto;max-height:560px;margin:0 -6px;scrollbar-color:var(--muted) transparent}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{color:var(--soft);font-weight:600;text-align:left;font-size:13px;position:sticky;top:0;background:#11283d;z-index:1}th,td{padding:9px 8px;border-bottom:1px solid #1b3850}.n{text-align:right;white-space:nowrap}
+#rows tr{cursor:pointer}#rows tr:hover td{background:#ffffff08}#rows tr.active td{background:#1b4266}#rows button{background:none;border:0;padding:0;font-weight:700;color:var(--ink)}.tags{display:inline-flex;gap:4px;vertical-align:-1px}
+#case .id{font-size:26px;font-weight:700;letter-spacing:-.02em}#case .meta{color:var(--soft);font-size:14px}.nav button,#reveal{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:7px 13px}.nav button:hover,#reveal:hover{border-color:var(--soft)}
+.note{border-left:4px solid var(--c);background:#ffffff08;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:10px}.note b{display:block}.note p{margin-top:4px}.note em{font-style:normal;color:var(--soft)}
+#answer{margin-top:12px;font-weight:600;font-size:16px;animation:in .3s}
+.pair{margin-top:16px}.pair h3{font-size:15px;font-weight:600;margin-bottom:6px}.pair div{display:grid;grid-template-columns:92px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;color:var(--soft);margin:5px 0}.pair u{display:block;height:14px;border-radius:0 4px 4px 0;text-decoration:none}.pair b{color:var(--ink);text-align:right}
+details{margin-top:14px;color:var(--soft)}summary{cursor:pointer;color:#8cc4ff}details p{margin:8px 0}
+#tip{position:fixed;pointer-events:none;background:#eef5fb;color:#0b1b2a;font-size:13px;line-height:1.35;padding:8px 11px;border-radius:8px;box-shadow:0 8px 26px #0008;z-index:20;max-width:270px;opacity:0;transition:opacity .12s}#tip b{display:block;font-size:15px}
+footer{color:var(--soft);font-size:14px;padding:6px 0 36px}
+@media(max-width:1080px){.k5{grid-template-columns:repeat(3,1fr)}.k3,.k2,.case{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:1fr;gap:22px}#hero{max-width:560px}.scroll{max-height:420px}}
+@media(max-width:640px){.wrap{padding:0 14px}header{padding:26px 0 18px}.k5{grid-template-columns:1fr 1fr;gap:10px}.panel{padding:16px 14px}.filters{position:static}.chip{padding:6px 11px;font-size:13px}.wide{display:none}.filters .end{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><header><div><small>TRANSACTION MONITORING &nbsp;/&nbsp; JAN–JUN 2026 &nbsp;/&nbsp; AUD</small>
-<h1>Which customers need a closer look?</h1><p id="lead"></p></div></header>
-<main><div id="kpis" class="grid"></div>
-<section><h2>Review queue</h2><p>An alert is a reason to look. It is not proof. Open a customer, read the note and decide what you would do, then show the answer.</p>
-<div class="bar"><label>Check <select id="filter"><option>All checks</option><option>Split cash deposits</option><option>Money passed straight on</option><option>Quiet account wakes up</option><option>Income far above profile</option></select></label>
-<label>Find <input id="search" type="search" placeholder="Customer ID" autocomplete="off"></label><button id="reset">Reset</button><small id="count" aria-live="polite"></small></div>
-<div class="scroll" tabindex="0" aria-label="Review queue table"><table><thead><tr><th>Open</th><th class="wide">Customer type</th><th class="n">Points</th><th>Why</th><th class="n">Largest alert</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div id="case" aria-live="polite"></div></section>
-<section><h2>Did the checks get better?</h2><p>The first version used the same limits for everyone. The final version also asks what is normal for this customer. Found and missed are counted against the planted patterns.</p>
-<div class="scroll" style="max-height:none"><table><thead><tr><th>Check</th><th class="n">Flagged</th><th class="n">Found</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead><tbody id="versions"></tbody></table></div></section>
-<section><h2>Cash reports due</h2><p>One cash transaction of $10,000 or more needs a report within 10 business days, even when nothing looks wrong.</p>
+<body>
+<header><div class="wrap head"><div><h1>Which customers need a closer look?</h1><p id="lead"></p></div>
+<button id="hero" aria-label="Open customer C020: five cash deposits under $10,000 that add up to $43,500"></button></div></header>
+<div class="filters"><div class="wrap" id="bar"></div></div>
+<main><div class="wrap">
+<div class="row k5" id="kpis"></div>
+<div class="row k3">
+<section class="panel"><h2>Which check raised the alert</h2><p>Select a bar to filter everything on the page.</p><div id="checks"></div></section>
+<section class="panel"><h2>Who was flagged</h2><p>Customers in the queue, by customer type.</p><div id="types" class="donut"></div></section>
+<section class="panel"><h2>When it started</h2><p>Alerts by the month they first appeared.</p><div id="months"></div></section>
+</div>
+<section class="panel" style="margin-bottom:16px"><div class="top"><div><h2>The largest alert for each customer</h2><p style="color:var(--soft);font-size:14px">Select a column to open the case.</p></div>
+<button class="switch" id="all" role="switch" aria-checked="false"><i></i>Reveal who is honest</button></div>
+<div id="columns"></div><div class="key" id="colkey"></div><p id="say" aria-live="polite"></p></section>
+<div class="row case">
+<section class="panel"><div class="top" style="align-items:center"><h2>Review queue</h2><input id="search" type="search" placeholder="Customer ID" aria-label="Find a customer" autocomplete="off"></div><p style="margin-bottom:8px">An alert is a reason to look. It is not proof. Open a customer, read the note and decide what you would do, then show the answer.</p><p id="count" aria-live="polite" style="color:var(--ink);font-weight:600;font-size:14px;margin-bottom:6px"></p>
+<div class="scroll" tabindex="0" aria-label="Review queue table"><table><thead><tr><th>Open</th><th class="wide">Type</th><th>Checks</th><th class="n">Points</th><th class="n">Largest alert</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="case" aria-live="polite"></section>
+</div>
+<div class="row k2">
+<section class="panel"><h2>Did the checks get better?</h2><p>The first version used the same limits for everyone. The final version also asks what is normal for this customer. All customers, filters off.</p><div id="better"></div>
+<details><summary>Full comparison table</summary><div class="scroll"><table><thead><tr><th>Check</th><th class="n">Flagged</th><th class="n">Found</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead><tbody id="versions"></tbody></table></div></details></section>
+<section class="panel"><h2>Why 21 days?</h2><p>False alarms for each version of the split-deposit check, across 20 other generated datasets with 200 customers who split their cash.</p><div id="window"></div></section>
+</div>
+<section class="panel" style="margin-bottom:16px"><h2>Cash reports due</h2><p>One cash transaction of $10,000 or more needs a report within 10 business days, even when nothing looks wrong.</p>
 <div class="scroll"><table><thead><tr><th>Customer</th><th>Date</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody id="reports"></tbody></table></div></section>
-<footer><details><summary>Definitions and limits</summary><p>All customers and transactions are fictional. Split cash deposits: three or more deposits under $10,000 that reach $10,000 within 21 days and are above 1.5 times the cash the customer told the bank to expect. Money passed straight on: a transfer of $5,000 or more, at least half a month of declared income, with 90% sent out within 48 hours. Quiet account: 90 days without activity, then a credit of $5,000 or more. Income above profile: one month of credits above three times the declared amount and at least $5,000.</p><p>The suspicious patterns were planted using the same ideas as the checks, so these results show that the code works. They do not show how well it would find real crime.</p></details></footer></main>
+</div></main>
+<footer><div class="wrap"><details><summary>Definitions and limits</summary><p>All customers and transactions are fictional. Split cash deposits: three or more deposits under $10,000 that reach $10,000 within 21 days and are above 1.5 times the cash the customer told the bank to expect. Money passed straight on: a transfer of $5,000 or more, at least half a month of declared income, with 90% sent out within 48 hours. Quiet account: 90 days without activity, then a credit of $5,000 or more. Income above profile: one month of credits above three times the declared amount and at least $5,000.</p><p>The suspicious patterns were planted using the same ideas as the checks, so these results show that the code works. They do not show how well it would find real crime.</p></details></div></footer>
+<div id="tip" role="status"></div>
 <script>
 const data=/*DATA*/null;
 const el=id=>document.getElementById(id),cash=v=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0}).format(v/100);
-const names={salary:'Salary',pension:'Pension',transfer_in:'Transfer in',transfer_out:'Transfer out',card_purchase:'Card purchase',cash_deposit:'Cash deposit',cash_withdrawal:'Cash withdrawal'};
-const when=t=>new Date(t.slice(0,10)+'T00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
-const v=n=>data.versions.find(x=>x.check===n);
-el('lead').textContent=data.customers+' fictional customers · '+data.transactions.toLocaleString('en-AU')+' transactions · No real bank data';
-el('kpis').innerHTML=[['Customers to review',data.cases.length+' of '+data.customers],['Alerts on two checks',data.cases.filter(c=>c.reasons.length>1).length],['Cash reports due',data.reports.length],['Fewer false alarms',v('Whole review queue, first version').false_alarms+' → '+v('Whole review queue, final version').false_alarms]].map(([k,x])=>'<article><small>'+k+'</small><b>'+x+'</b></article>').join('');
-el('versions').innerHTML=data.versions.map(r=>'<tr><td>'+r.check+'</td><td class="n">'+r.flagged+'</td><td class="n">'+r.found+'</td><td class="n">'+r.missed+'</td><td class="n">'+r.false_alarms+'</td></tr>').join('');
-el('reports').innerHTML=data.reports.map(r=>'<tr><td>'+r.customer_id+'</td><td>'+when(r.txn_time)+'</td><td>'+names[r.kind]+'</td><td class="n">'+cash(r.amount_cents)+'</td></tr>').join('');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHECKS={'Split cash deposits':'split','Money passed straight on':'pass','Quiet account wakes up':'quiet','Income far above profile':'profile'};
+const SHORT={'Split cash deposits':'Split cash','Money passed straight on':'Passed on','Quiet account wakes up':'Quiet account','Income far above profile':'High income'};
+const TYPES=['Employee','Student','Sole trader','Retiree'],TCOL=['#5aa9f5','#2370cd','#8bb9e0','#4b6a84'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun'];
+const kinds={salary:'Salary',pension:'Pension',transfer_in:'Transfer in',transfer_out:'Transfer out',card_purchase:'Card purchase',cash_deposit:'Cash deposit',cash_withdrawal:'Cash withdrawal'};
+const when=t=>new Date(t.slice(0,10)+'T00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}),color=c=>'var(--'+CHECKS[c]+')';
+const v=n=>data.versions.find(x=>x.check===n),state={check:null,type:null,month:null,q:'',open:null,answers:false};
+const tip=el('tip');
+function hover(node,html){const at=(x,y)=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x+14))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'};
+ node.addEventListener('pointermove',e=>at(e.clientX,e.clientY));node.addEventListener('pointerleave',()=>tip.style.opacity=0);
+ node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();at(r.left+r.width/2,r.top)});node.addEventListener('blur',()=>tip.style.opacity=0)}
+function press(node,fn){node.addEventListener('click',fn);if(node.tagName!=='BUTTON'){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}}
+const alerts=c=>c.reasons.map((r,i)=>({check:r,month:+c.first[i].slice(5,7)-1}));
+/* Each chart ignores its own filter, so you can still see the options you did not pick. */
+function pick(skip){return data.cases.filter(c=>c.id.includes(state.q)&&(skip==='type'||!state.type||c.segment===state.type)&&alerts(c).some(a=>(skip==='check'||!state.check||a.check===state.check)&&(skip==='month'||state.month===null||a.month===state.month)))}
+const toggle=(k,x)=>{state[k]=state[k]===x?null:x;draw()};
+
+el('lead').textContent=data.customers+' fictional customers · '+data.transactions.toLocaleString('en-AU')+' transactions · January to June 2026 · No real bank data';
+(function hero(){const c=data.cases.find(c=>c.id==='C020'),d=c.txns.filter(t=>t[1]==='cash_deposit'&&t[4]&&t[2]>=5e5),W=560,b=196,k=140/1e6,step=100;
+ let s='<svg viewBox="0 0 '+W+' 236" aria-hidden="true"><path d="M20 '+(b-1e6*k)+'H'+W+'" stroke="#ffd43b" stroke-width="2" stroke-dasharray="7 5"/><text x="'+W+'" y="'+(b-1e6*k-10)+'" text-anchor="end" style="fill:#ffd43b;font-size:15px;font-weight:600">$10,000 report limit</text>';
+ d.forEach((t,i)=>{const h=t[2]*k,x=34+i*step;s+='<rect x="'+x+'" y="'+(b-h)+'" width="64" height="'+h+'" rx="4" fill="#338ced" style="animation-delay:'+i*.12+'s"/><text class="big" x="'+(x+32)+'" y="'+(b-h+24)+'" text-anchor="middle" style="fill:#fff;font-size:15px">'+cash(t[2])+'</text><text x="'+(x+32)+'" y="'+(b+20)+'" text-anchor="middle" style="font-size:13.5px">'+when(t[0])+'</text>'});
+ el('hero').innerHTML=s+'<path d="M20 '+b+'H'+W+'" stroke="#4b6a84"/></svg><span class="hint">Five deposits, '+cash(d.reduce((a,t)=>a+t[2],0))+' in total. Open this case →</span>';el('hero').onclick=()=>{reset();show('C020',true)}})();
+
+(function bar(){let h='<button class="chip" data-check="">All checks</button>'+Object.keys(CHECKS).map(c=>'<button class="chip" data-check="'+c+'"><i class="dot" style="background:'+color(c)+'"></i>'+c+'</button>').join('');
+ h+='<select id="type" aria-label="Customer type"><option value="">All customer types</option>'+TYPES.map(t=>'<option>'+t+'</option>').join('')+'</select><select id="month" aria-label="Month the alert started"><option value="">All months</option>'+MONTHS.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('')+'</select><div class="end"><button class="link" id="reset">Reset</button></div>';
+ el('bar').innerHTML=h;document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{state.check=b.dataset.check&&state.check!==b.dataset.check?b.dataset.check:null;draw()});
+ el('type').onchange=e=>{state.type=e.target.value||null;draw()};el('month').onchange=e=>{state.month=e.target.value===''?null:+e.target.value;draw()};el('search').oninput=e=>{state.q=e.target.value.toUpperCase().trim();draw()};el('reset').onclick=()=>{reset()}})();
+function reset(){Object.assign(state,{check:null,type:null,month:null,q:''});el('search').value='';draw()}
+
+function kpis(list){const big=list.reduce((a,c)=>!a||c.largest>a.largest?c:a,null);
+ el('kpis').innerHTML=[['Customers to review',list.length+' of '+data.customers,'Flagged by at least one check'],['Alerts on two checks',list.filter(c=>c.reasons.length>1).length,'Flagged for two reasons'],['Largest alert',big?cash(big.largest):'–',big?'Customer '+big.id:'No customers match'],['Cash reports due',data.reports.length,'All customers'],['Fewer false alarms',v('Whole review queue, first version').false_alarms+' → '+v('Whole review queue, final version').false_alarms,'First version to final, all customers']].map(([k,x,i])=>'<div class="panel kpi"><small>'+k+'</small><b>'+x+'</b><i>'+i+'</i></div>').join('')}
+
+function checksChart(){const list=pick('check'),n=Object.keys(CHECKS).map(k=>[k,list.filter(c=>alerts(c).some(a=>a.check===k&&(state.month===null||a.month===state.month))).length]),max=Math.max(1,...Object.keys(CHECKS).map(k=>data.cases.filter(c=>c.reasons.includes(k)).length)),box=el('checks');box.innerHTML='';
+ n.forEach(([k,x])=>{const b=document.createElement('button');b.className='hbar'+(state.check&&state.check!==k?' off':'');b.setAttribute('aria-pressed',state.check===k);b.innerHTML='<span>'+k+'</span><b>'+x+'</b><span class="track"><span class="fill" style="width:'+x/max*100+'%;background:'+color(k)+'"></span></span>';hover(b,'<b>'+x+' customers</b>'+k);b.onclick=()=>toggle('check',k);box.append(b)})}
+
+function typesChart(){const list=pick('type'),n=TYPES.map(t=>list.filter(c=>c.segment===t).length),sum=n.reduce((a,b)=>a+b,0),R=70,r=47,box=el('types');let a=-Math.PI/2,s='<svg viewBox="0 0 176 176" role="img" aria-label="Flagged customers by type">';
+ const P=(q,ang)=>(88+q*Math.cos(ang)).toFixed(2)+' '+(88+q*Math.sin(ang)).toFixed(2);
+ n.forEach((x,i)=>{if(!x)return;const gap=x===sum?0:.03,e=a+x/sum*Math.PI*2-(x===sum?.0001:0),A=a+gap/2,B=e-gap/2,l=B-A>Math.PI?1:0;s+='<path class="mark'+(state.type&&state.type!==TYPES[i]?' off':'')+'" data-t="'+i+'" d="M'+P(R,A)+'A'+R+' '+R+' 0 '+l+' 1 '+P(R,B)+'L'+P(r,B)+'A'+r+' '+r+' 0 '+l+' 0 '+P(r,A)+'Z" fill="'+TCOL[i]+'"/>';a=e});
+ box.innerHTML=s+'<text class="big" x="88" y="92" text-anchor="middle" style="font-size:30px">'+sum+'</text><text x="88" y="111" text-anchor="middle">customers</text></svg><div class="leg">'+TYPES.map((t,i)=>'<button data-t="'+i+'" class="'+(state.type&&state.type!==t?'off':'')+'"><i class="dot" style="background:'+TCOL[i]+'"></i>'+t+'<b>'+n[i]+'</b></button>').join('')+'</div>';
+ box.querySelectorAll('[data-t]').forEach(q=>{const i=+q.dataset.t;hover(q,'<b>'+n[i]+' flagged</b>'+TYPES[i]+': '+data.types[TYPES[i]]+' customers at the bank');press(q,()=>toggle('type',TYPES[i]))})}
+
+function monthsChart(){const list=pick('month'),box=el('months'),W=Math.max(300,box.clientWidth),H=214,b=184,rows=MONTHS.map((_,m)=>Object.keys(CHECKS).map(k=>list.reduce((n,c)=>n+alerts(c).filter(a=>a.month===m&&a.check===k&&(!state.check||state.check===k)).length,0))),tot=rows.map(r=>r.reduce((a,x)=>a+x,0)),max=Math.max(4,...tot),k=150/max,step=(W-20)/6,w=Math.min(46,step*.6);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Alerts by month they first appeared">';
+ rows.forEach((r,m)=>{let y=b,x=10+step*m+(step-w)/2;s+='<g class="mark'+(state.month!==null&&state.month!==m?' off':'')+'" data-m="'+m+'"><rect x="'+(10+step*m)+'" y="10" width="'+step+'" height="'+(H-14)+'" fill="transparent"/>';r.forEach((n,i)=>{if(!n)return;const h=n*k;y-=h;s+='<rect x="'+x+'" y="'+(y+1)+'" width="'+w+'" height="'+Math.max(2,h-2)+'" rx="3" fill="'+color(Object.keys(CHECKS)[i])+'"/>'});s+='<text class="big" x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" style="font-size:14px">'+tot[m]+'</text><text x="'+(x+w/2)+'" y="'+(b+20)+'" text-anchor="middle">'+MONTHS[m]+'</text></g>'});
+ box.innerHTML=s+'<path d="M10 '+b+'H'+(W-10)+'" stroke="#4b6a84"/></svg>';
+ box.querySelectorAll('[data-m]').forEach(g=>{const m=+g.dataset.m;hover(g,'<b>'+tot[m]+' alerts in '+MONTHS[m]+'</b>'+Object.keys(CHECKS).map((c,i)=>rows[m][i]?rows[m][i]+' '+c.toLowerCase():'').filter(Boolean).join('<br>'));press(g,()=>toggle('month',m))})}
+
+function columns(list){const box=el('columns'),W=Math.max(320,box.clientWidth),H=270,b=236,top=24,max=9e6,k=(b-top)/max,s0=[...list].sort((a,b)=>b.largest-a.largest||a.id.localeCompare(b.id)),step=(W-52)/Math.max(8,s0.length),w=Math.min(24,step-3);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Largest alert for each customer, from highest to lowest">';
+ [3e6,6e6,9e6].forEach(t=>s+='<path d="M46 '+(b-t*k)+'H'+W+'" stroke="#1d3a53"/><text x="40" y="'+(b-t*k+4)+'" text-anchor="end">$'+t/1e5+'K</text>');
+ s0.forEach((c,i)=>{const h=c.largest*k,x=50+i*step,fill=state.answers?(c.real?'#e76624':'#00a888'):color(c.reasons[0]);s+='<g class="mark" data-id="'+c.id+'" aria-label="'+c.id+', '+cash(c.largest)+'"><rect x="'+x+'" y="'+top+'" width="'+step+'" height="'+(H-top)+'" fill="transparent"/><path d="M'+x+' '+b+'v'+(-h+4)+'q0-4 4-4h'+(w-8)+'q4 0 4 4V'+b+'Z" fill="'+fill+'"/>'+(state.answers&&!c.real?'<text x="'+(x+w/2)+'" y="'+(b-h-7)+'" text-anchor="middle" style="fill:#eef5fb;font-weight:700">✓</text>':'')+(state.open===c.id?'<path d="M'+x+' '+(b+8)+'h'+w+'" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/>':'')+(step>30||i<3&&W>700?'<text x="'+(x+w/2)+'" y="'+(b+26)+'" text-anchor="middle" style="font-size:11.5px">'+c.id+'</text>':'')+'</g>'});
+ box.innerHTML=s+'<path d="M46 '+b+'H'+W+'" stroke="#4b6a84"/></svg>';
+ box.querySelectorAll('[data-id]').forEach(g=>{const c=list.find(c=>c.id===g.dataset.id);hover(g,'<b>'+cash(c.largest)+'</b>'+c.id+' · '+c.segment+'<br>'+c.reasons.join('<br>')+(state.answers?'<br>'+(c.real?'Planted pattern':'✓ Honest: '+esc(c.answer)):''));press(g,()=>show(c.id,true))});
+ el('colkey').innerHTML=state.answers?'<span><i class="dot" style="background:#e76624"></i>Planted pattern</span><span><i class="dot" style="background:#00a888"></i>✓ Honest customer</span>':Object.keys(CHECKS).map(c=>'<span><i class="dot" style="background:'+color(c)+'"></i>'+c+'</span>').join('')+'<span>Colour shows the check with the most points</span>';
+ const three=s0.slice(0,3),h=s0.filter(c=>!c.real).length;el('say').textContent=!list.length?'No customers match. Try Reset.':!state.answers?'Which of these would you investigate first?':(three.length===3&&three.every(c=>!c.real)?'The three largest are all honest. ':'')+h+' of the '+list.length+' customers shown '+(h===1?'is':'are')+' honest. The amount alone cannot tell you.'}
+el('all').onclick=()=>{state.answers=!state.answers;el('all').setAttribute('aria-checked',state.answers);el('all').lastChild.textContent=state.answers?'Hide the answers':'Reveal who is honest';draw()};
+
+function table(list){el('rows').innerHTML='';for(const c of list){const tr=document.createElement('tr');tr.dataset.id=c.id;tr.innerHTML='<td><button>'+c.id+'</button></td><td class="wide">'+c.segment+'</td><td><span class="tags">'+c.reasons.map(r=>'<i class="dot" style="background:'+color(r)+'"></i>').join('')+'</span> <span class="wide">'+c.reasons.map(r=>SHORT[r]).join(' + ')+'</span></td><td class="n">'+c.points+'</td><td class="n">'+cash(c.largest)+'</td>';tr.title=c.reasons.join(' + ');tr.onclick=()=>show(c.id);el('rows').append(tr)}}
+
 function plot(c){
- const W=1060,H=250,mid=132,start=Date.parse('2026-01-01T00:00Z'),span=181*864e5,x=t=>44+(Date.parse(t.replace(' ','T')+'Z')-start)/span*(W-60);
- const credit=k=>['salary','pension','transfer_in','cash_deposit'].includes(k),split=c.reasons.includes('Split cash deposits');
- const max=Math.max(split?1.1e6:0,...c.txns.map(t=>t[2])),y=a=>a/max*108;
- let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Money in and out for '+c.id+', January to June 2026">';
- ['Jan','Feb','Mar','Apr','May','Jun'].forEach((m,i)=>{const p=x('2026-0'+(i+1)+'-01 00:00');s+='<path d="M'+p+' 18V240" stroke="#e2e9ec"/><text x="'+(p+5)+'" y="246" font-size="13" fill="#425d6e">'+m+'</text>'});
- if(split){const p=mid-y(1e6);s+='<path d="M44 '+p+'H'+(W-16)+'" stroke="#425d6e" stroke-dasharray="6 5"/><text x="'+(W-16)+'" y="'+(p-5)+'" text-anchor="end" font-size="13" fill="#425d6e">$10,000</text>'}
- [0,1].forEach(f=>c.txns.forEach((t,i)=>{if(t[4]!==f)return;const h=Math.max(2,y(t[2])),up=credit(t[1]);s+='<rect data-i="'+i+'" x="'+(x(t[0])-3).toFixed(1)+'" y="'+(up?mid-h:mid).toFixed(1)+'" width="6" height="'+h.toFixed(1)+'" rx="2" fill="var(--'+(up?'in':'out')+')" opacity="'+(f?1:.28)+'" stroke="#fff" stroke-width="'+(f?1:0)+'"/>'}));
- return s+'<path d="M44 '+mid+'H'+(W-16)+'" stroke="#8fa5b0"/></svg><div id="tip"></div>';
-}
-function show(c){
- el('case').innerHTML='<h3>'+c.id+' · '+c.segment+'</h3><small>'+cash(c.declared)+' a month on file · '+c.points+' points</small>'+
- '<div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span><span>Strong colour: part of an alert. Pale: everything else.</span></div><div id="plot">'+plot(c)+'</div>'+
- c.notes.map(n=>'<div class="note"><b>'+n.check+'</b><p>'+n.seen+'</p><p><small>Could be innocent:</small> '+n.innocent+'</p><p><small>Check next:</small> '+n.next+'</p></div>').join('')+
- '<button id="reveal" aria-expanded="false">Show the answer</button><div id="answer" hidden></div>';
+ const box=el('plot'),W=Math.max(330,box.clientWidth),H=250,mid=c.reasons.includes('Money passed straight on')?128:158,start=Date.parse('2026-01-01T00:00Z'),span=181*864e5,x=t=>8+(Date.parse(t.replace(' ','T')+'Z')-start)/span*(W-20);
+ const credit=k=>['salary','pension','transfer_in','cash_deposit'].includes(k),split=c.reasons.includes('Split cash deposits'),mi=Math.max(split?1.1e6:0,...c.txns.filter(t=>credit(t[1])).map(t=>t[2])),mo=Math.max(...c.txns.filter(t=>!credit(t[1])).map(t=>t[2]),1),k=Math.min((mid-18)/mi,(226-mid)/mo),y=a=>a*k;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Money in and out for '+c.id+', January to June 2026">';
+ MONTHS.forEach((m,i)=>{const p=x('2026-0'+(i+1)+'-01 00:00');s+='<path d="M'+p+' 12V232" stroke="#1d3a53"/><text x="'+(p+4)+'" y="246">'+m+'</text>'});
+ if(split){const p=mid-y(1e6);s+='<path d="M8 '+p+'H'+(W-10)+'" stroke="#ffd43b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="'+(W-10)+'" y="'+(p-6)+'" text-anchor="end" style="fill:#ffd43b;font-weight:600">$10,000</text>'}
+ [0,1].forEach(f=>c.txns.forEach((t,i)=>{if(t[4]!==f)return;const h=Math.max(2,y(t[2])),up=credit(t[1]);s+='<rect data-i="'+i+'" x="'+(x(t[0])-3.5).toFixed(1)+'" y="'+(up?mid-h:mid).toFixed(1)+'" width="7" height="'+h.toFixed(1)+'" rx="2" fill="var(--'+(up?'in':'out')+')" opacity="'+(f?1:.3)+'"/>'}));
+ box.innerHTML=s+'<path d="M8 '+mid+'H'+(W-10)+'" stroke="#7f9ab0"/></svg>';
+ const svg=box.firstChild;svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),q=W/r.width,px=(e.clientX-r.left)*q,py=(e.clientY-r.top)*q;let best=null,d=15;
+  svg.querySelectorAll('rect').forEach(z=>{const g=Math.abs(+z.getAttribute('x')+3.5-px)+((+z.getAttribute('y')<mid-.1)===(py<mid)?0:20)-(c.txns[z.dataset.i][4]?2:0);if(g<d){d=g;best=z}});
+  if(!best){tip.style.opacity=0;return}const t=c.txns[best.dataset.i];tip.innerHTML='<b>'+cash(t[2])+'</b>'+when(t[0])+' · '+kinds[t[1]]+(t[3]?' · '+t[3]:'');tip.style.opacity=1;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};svg.onpointerleave=()=>tip.style.opacity=0}
+
+let shown=[];
+function show(id,jump){const c=data.cases.find(c=>c.id===id);if(!c)return;state.open=id;const at=shown.indexOf(c);
+ el('case').innerHTML='<div class="top"><div><span class="id">'+c.id+'</span> <span class="meta">'+c.segment+' · '+cash(c.declared)+' a month on file · '+c.points+' points</span></div><div class="nav"><button id="prev">← Previous</button> <button id="next">Next →</button></div></div><div class="key" style="margin:10px 0 4px"><span><i class="dot" style="background:var(--in)"></i>Money in</span><span><i class="dot" style="background:var(--out)"></i>Money out</span><span>Strong colour: part of an alert. Pale: everything else.</span></div><div id="plot"></div>'+
+ c.notes.map(n=>'<div class="note" style="--c:'+color(n.check)+'"><b>'+n.check+'</b><p>'+esc(n.seen)+'</p><p><em>Could be innocent:</em> '+esc(n.innocent)+'</p><p><em>Check next:</em> '+esc(n.next)+'</p></div>').join('')+'<p style="margin-top:14px"><button id="reveal" aria-expanded="false">Show the answer</button></p><div id="answer" hidden></div>';
+ plot(c);el('prev').onclick=()=>shown.length&&show(shown[(at-1+shown.length)%shown.length].id);el('next').onclick=()=>shown.length&&show(shown[(at+1)%shown.length].id);
  el('reveal').onclick=()=>{const a=el('answer');a.hidden=!a.hidden;el('reveal').textContent=a.hidden?'Show the answer':'Hide the answer';el('reveal').setAttribute('aria-expanded',String(!a.hidden));a.textContent=(c.real?'⚑ Planted pattern: ':'✓ Honest customer: ')+c.answer+'.'};
- const box=el('plot'),tip=el('tip'),svg=box.querySelector('svg');
- svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),k=1060/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;let best=null,d=14;
-  svg.querySelectorAll('rect').forEach(q=>{const cx=+q.getAttribute('x')+3,up=+q.getAttribute('y')<131.9,g=Math.abs(cx-px)+(up===(py<132)?0:20)-(c.txns[q.dataset.i][4]?2:0);if(g<d){d=g;best=q}});
-  if(!best){tip.style.display='none';return}const t=c.txns[best.dataset.i];tip.textContent=when(t[0])+' · '+names[t[1]]+' · '+cash(t[2])+(t[3]?' · '+t[3]:'');tip.style.display='block';
-  tip.style.left=Math.min(Math.max(0,e.clientX-r.left+12),r.width-tip.offsetWidth)+'px';tip.style.top=Math.max(0,e.clientY-r.top-38)+'px'};
- svg.onpointerleave=()=>tip.style.display='none';
- document.querySelectorAll('#rows tr').forEach(r=>r.classList.toggle('active',r.dataset.id===c.id));
-}
-function draw(){
- const f=el('filter').value,q=el('search').value.toUpperCase().trim(),rows=data.cases.filter(c=>c.id.includes(q)&&(f==='All checks'||c.reasons.includes(f)));
- el('count').textContent=rows.length+' of '+data.cases.length+' customers';el('rows').innerHTML='';
- for(const c of rows){const tr=document.createElement('tr');tr.dataset.id=c.id;tr.innerHTML='<td><button>'+c.id+'</button></td><td class="wide">'+c.segment+'</td><td class="n">'+c.points+'</td><td>'+c.reasons.join(' + ')+'</td><td class="n">'+cash(c.largest)+'</td>';tr.querySelector('button').onclick=()=>show(c);el('rows').append(tr)}
- if(rows.length)show(rows[0]);else el('case').textContent='No customers match. Try another ID or press Reset.';
-}
-el('filter').onchange=draw;el('search').oninput=draw;el('reset').onclick=()=>{el('search').value='';el('filter').selectedIndex=0;draw()};draw();
+ document.querySelectorAll('#rows tr').forEach(r=>r.classList.toggle('active',r.dataset.id===id));columns(shown);
+ if(jump)el('case').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+(function fixed(){
+ const A=v('Split deposits, first version'),B=v('Split deposits, compared with expected cash'),C=v('Whole review queue, first version'),D=v('Whole review queue, final version');
+ el('better').innerHTML=[['Split deposits found, out of 10',A.found,B.found,24],['Honest shops flagged for split deposits',A.false_alarms,B.false_alarms,24],['False alarms in the whole queue',C.false_alarms,D.false_alarms,24]].map(([t,a,b,m])=>'<div class="pair" style="display:block"><h3>'+t+'</h3><div><span>First version</span><u style="width:'+a/m*100+'%;background:var(--muted)"></u><b>'+a+'</b></div><div><span>Final version</span><u style="width:'+b/m*100+'%;background:var(--split)"></u><b>'+b+'</b></div></div>').join('');
+ el('versions').innerHTML=data.versions.map(r=>'<tr><td>'+r.check+'</td><td class="n">'+r.flagged+'</td><td class="n">'+r.found+'</td><td class="n">'+r.missed+'</td><td class="n">'+r.false_alarms+'</td></tr>').join('');
+ el('reports').innerHTML=data.reports.map(r=>'<tr><td>'+r.customer_id+'</td><td>'+when(r.txn_time)+'</td><td>'+kinds[r.kind]+'</td><td class="n">'+cash(r.amount_cents)+'</td></tr>').join('')})();
+function windowChart(){const box=el('window'),W=Math.max(310,box.clientWidth),H=292,b=216,k=176/240,step=(W-10)/data.settings.length,w=Math.min(74,step*.62);let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="False alarms by version of the split-deposit check">';
+ data.settings.forEach((r,i)=>{const x=5+step*i+(step-w)/2,h=r.false?Math.max(2,r.false*k):0,days=r.version.match(/\d+/)[0],pickd=days==='21',mid=x+w/2;s+='<g class="mark" data-w="'+i+'" tabindex="0"><rect x="'+(5+step*i)+'" y="6" width="'+step+'" height="'+(H-8)+'" rx="10" fill="'+(pickd?'#ffd43b14':'transparent')+'"/><rect x="'+x+'" y="'+(b-h)+'" width="'+w+'" height="'+h+'" rx="4" fill="'+(pickd?'#ffd43b':i?'#338ced':'#4b6a84')+'"/><text class="big" x="'+mid+'" y="'+(b-h-9)+'" text-anchor="middle" style="font-size:16px">'+r.false+'</text><text x="'+mid+'" y="'+(b+20)+'" text-anchor="middle" style="fill:#eef5fb;font-weight:600">'+days+' days</text><text x="'+mid+'" y="'+(b+38)+'" text-anchor="middle">'+(i?(pickd?'Chosen':W<470?'New':'New check'):W<470?'First':'First version')+'</text><text x="'+mid+'" y="'+(b+56)+'" text-anchor="middle">'+(W<470?'':'Found ')+r.found+(W<470?' found':'')+'</text></g>'});
+ box.innerHTML=s+'<path d="M5 '+b+'H'+(W-5)+'" stroke="#4b6a84"/></svg>';box.querySelectorAll('[data-w]').forEach(g=>{const r=data.settings[g.dataset.w];hover(g,'<b>'+r.false+' false alarms</b>'+r.version+'<br>Found '+r.found+', missed '+r.missed)})}
+
+function draw(){const list=pick();shown=list;el('count').textContent=list.length+' of '+data.cases.length+' customers';
+ document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.check||null)===state.check));el('type').value=state.type||'';el('month').value=state.month===null?'':state.month;
+ kpis(list);checksChart();typesChart();monthsChart();table(list);
+ if(list.length)show(list.some(c=>c.id===state.open)?state.open:list[0].id);else{state.open=null;columns(list);el('case').innerHTML='<p>No customers match. Try another ID or press Reset.</p>'}}
+draw();windowChart();let W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;draw();windowChart()}});
 </script></body></html>

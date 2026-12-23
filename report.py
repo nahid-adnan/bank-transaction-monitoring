@@ -1,4 +1,5 @@
 """Build the README chart and the offline dashboard from the query results."""
+import csv
 import json
 from datetime import date
 from html import escape
@@ -102,6 +103,7 @@ def save(path, text):
 
 def render(out, db, queue, alerts, reports, versions, result, key):
     save(out / "split_deposits.svg", chart(db))
+    first = {(a["customer_id"], a["check_name"]): a["first_seen"] for a in alerts}
     cases = []
     for q in queue:
         notes, flagged = evidence(db, q["customer_id"])
@@ -111,9 +113,14 @@ def render(out, db, queue, alerts, reports, versions, result, key):
         txns = [[t["txn_time"], t["kind"], t["amount_cents"], t["branch"], int(t["txn_id"] in flagged)]
                 for t in fetch(db, "SELECT * FROM transactions WHERE customer_id=? ORDER BY txn_time, txn_id", q["customer_id"])]
         cases.append({"id": q["customer_id"], "segment": q["segment"], "points": q["points"], "reasons": order,
+                      "first": [first[q["customer_id"], check] for check in order],
                       "largest": q["largest_cents"], "declared": c["declared_monthly_cents"], "notes": notes, "txns": txns,
                       "answer": key[q["customer_id"]]["story"], "real": int(key[q["customer_id"]]["needs_review"])})
-    data = {"cases": cases, "reports": reports, "versions": versions,
+    with (out / "settings_test.csv").open(encoding="utf-8", newline="") as f:
+        settings = [{"version": r["version"], "found": int(r["split_found"]), "missed": int(r["split_missed"]),
+                     "false": int(r["split_false_alarms"])} for r in csv.DictReader(f)]
+    data = {"cases": cases, "reports": reports, "versions": versions, "settings": settings,
+            "types": dict(db.execute("SELECT segment, COUNT(*) FROM customers GROUP BY segment").fetchall()),
             "customers": db.execute("SELECT COUNT(*) FROM customers").fetchone()[0],
             "transactions": db.execute("SELECT COUNT(*) FROM transactions").fetchone()[0]}
     page = (ROOT / "template.html").read_text(encoding="utf-8")
