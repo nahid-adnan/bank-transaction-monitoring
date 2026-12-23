@@ -1,0 +1,6 @@
+check,flagged,found,missed,false_alarms
+"Single cash amounts of $10,000 or more",3,0,10,3
+"Split deposits, first version",20,8,2,12
+"Split deposits, compared with expected cash",10,10,0,0
+"Whole review queue, first version",46,24,0,22
+"Whole review queue, final version",34,24,0,10

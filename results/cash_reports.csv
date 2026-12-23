@@ -1,0 +1,4 @@
+txn_id,customer_id,txn_time,kind,amount_aud,branch
+T04235,C038,2026-02-04 11:44,cash_deposit,10000.00,Hills
+T10996,C185,2026-04-02 13:38,cash_deposit,14200.00,Central
+T13297,C047,2026-04-21 11:04,cash_deposit,11500.00,North

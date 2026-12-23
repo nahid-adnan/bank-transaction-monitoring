@@ -1,0 +1,401 @@
+customer_id,segment,declared_monthly_cents,expected_cash_monthly_cents
+C001,Employee,820000,0
+C002,Retiree,300000,0
+C003,Cash business,8550000,4420000
+C004,Employee,480000,0
+C005,Sole trader,705000,0
+C006,Cash business,2300000,1410000
+C007,Employee,645000,0
+C008,Student,150000,0
+C009,Retiree,235000,0
+C010,Employee,710000,0
+C011,Student,190000,0
+C012,Sole trader,975000,0
+C013,Employee,665000,0
+C014,Employee,420000,0
+C015,Employee,750000,0
+C016,Employee,620000,0
+C017,Retiree,295000,0
+C018,Employee,520000,0
+C019,Sole trader,705000,0
+C020,Retiree,310000,0
+C021,Employee,730000,0
+C022,Retiree,275000,0
+C023,Employee,665000,0
+C024,Employee,630000,0
+C025,Student,150000,0
+C026,Student,160000,0
+C027,Student,200000,0
+C028,Employee,775000,0
+C029,Employee,805000,0
+C030,Employee,505000,0
+C031,Cash business,7400000,4090000
+C032,Retiree,260000,0
+C033,Employee,730000,0
+C034,Cash business,8200000,4500000
+C035,Employee,630000,0
+C036,Employee,440000,0
+C037,Student,145000,0
+C038,Employee,810000,0
+C039,Retiree,255000,0
+C040,Employee,440000,0
+C041,Retiree,235000,0
+C042,Student,135000,0
+C043,Employee,475000,0
+C044,Employee,560000,0
+C045,Employee,600000,0
+C046,Employee,520000,0
+C047,Employee,800000,0
+C048,Retiree,300000,0
+C049,Sole trader,685000,0
+C050,Employee,840000,0
+C051,Student,175000,0
+C052,Retiree,235000,0
+C053,Employee,710000,0
+C054,Sole trader,560000,0
+C055,Employee,555000,0
+C056,Employee,480000,0
+C057,Employee,650000,0
+C058,Sole trader,840000,0
+C059,Employee,745000,0
+C060,Retiree,295000,0
+C061,Cash business,7700000,4130000
+C062,Employee,500000,0
+C063,Sole trader,760000,0
+C064,Sole trader,830000,0
+C065,Student,200000,0
+C066,Student,140000,0
+C067,Retiree,275000,0
+C068,Retiree,265000,0
+C069,Student,220000,0
+C070,Retiree,215000,0
+C071,Employee,805000,0
+C072,Employee,770000,0
+C073,Employee,630000,0
+C074,Employee,460000,0
+C075,Cash business,2000000,1150000
+C076,Student,225000,0
+C077,Employee,595000,0
+C078,Cash business,2200000,1290000
+C079,Employee,485000,0
+C080,Employee,555000,0
+C081,Student,175000,0
+C082,Employee,605000,0
+C083,Retiree,245000,0
+C084,Retiree,240000,0
+C085,Cash business,8350000,4490000
+C086,Retiree,235000,0
+C087,Employee,605000,0
+C088,Employee,595000,0
+C089,Student,195000,0
+C090,Student,145000,0
+C091,Employee,445000,0
+C092,Employee,485000,0
+C093,Student,210000,0
+C094,Employee,755000,0
+C095,Employee,495000,0
+C096,Employee,665000,0
+C097,Employee,845000,0
+C098,Student,170000,0
+C099,Student,155000,0
+C100,Retiree,305000,0
+C101,Employee,575000,0
+C102,Employee,825000,0
+C103,Employee,530000,0
+C104,Sole trader,570000,0
+C105,Employee,685000,0
+C106,Employee,630000,0
+C107,Employee,500000,0
+C108,Sole trader,945000,0
+C109,Employee,690000,0
+C110,Employee,670000,0
+C111,Employee,850000,0
+C112,Retiree,270000,0
+C113,Employee,715000,0
+C114,Retiree,285000,0
+C115,Employee,520000,0
+C116,Employee,765000,0
+C117,Employee,625000,0
+C118,Student,190000,0
+C119,Sole trader,840000,0
+C120,Sole trader,555000,0
+C121,Employee,765000,0
+C122,Student,220000,0
+C123,Employee,535000,0
+C124,Employee,615000,0
+C125,Employee,850000,0
+C126,Employee,620000,0
+C127,Employee,525000,0
+C128,Employee,600000,0
+C129,Retiree,215000,0
+C130,Employee,615000,0
+C131,Employee,655000,0
+C132,Student,195000,0
+C133,Retiree,280000,0
+C134,Cash business,1650000,840000
+C135,Student,205000,0
+C136,Retiree,275000,0
+C137,Student,140000,0
+C138,Employee,840000,0
+C139,Retiree,215000,0
+C140,Retiree,325000,0
+C141,Retiree,240000,0
+C142,Employee,705000,0
+C143,Employee,845000,0
+C144,Retiree,300000,0
+C145,Employee,710000,0
+C146,Student,190000,0
+C147,Employee,735000,0
+C148,Employee,720000,0
+C149,Student,210000,0
+C150,Employee,630000,0
+C151,Employee,575000,0
+C152,Retiree,240000,0
+C153,Retiree,300000,0
+C154,Student,130000,0
+C155,Employee,545000,0
+C156,Student,135000,0
+C157,Sole trader,955000,0
+C158,Employee,505000,0
+C159,Cash business,1500000,800000
+C160,Student,210000,0
+C161,Student,205000,0
+C162,Employee,785000,0
+C163,Retiree,300000,0
+C164,Employee,520000,0
+C165,Student,145000,0
+C166,Student,195000,0
+C167,Student,175000,0
+C168,Sole trader,760000,0
+C169,Employee,615000,0
+C170,Student,195000,0
+C171,Employee,695000,0
+C172,Employee,500000,0
+C173,Employee,535000,0
+C174,Employee,560000,0
+C175,Employee,440000,0
+C176,Retiree,240000,0
+C177,Retiree,215000,0
+C178,Employee,520000,0
+C179,Cash business,2000000,1100000
+C180,Employee,815000,0
+C181,Retiree,315000,0
+C182,Employee,660000,0
+C183,Retiree,230000,0
+C184,Cash business,8650000,5090000
+C185,Employee,500000,0
+C186,Employee,480000,0
+C187,Student,135000,0
+C188,Student,160000,0
+C189,Employee,530000,0
+C190,Retiree,230000,0
+C191,Retiree,265000,0
+C192,Sole trader,895000,0
+C193,Employee,700000,0
+C194,Employee,670000,0
+C195,Employee,600000,0
+C196,Employee,845000,0
+C197,Employee,540000,0
+C198,Employee,695000,0
+C199,Retiree,295000,0
+C200,Cash business,7850000,4420000
+C201,Employee,435000,0
+C202,Employee,500000,0
+C203,Sole trader,975000,0
+C204,Student,130000,0
+C205,Employee,680000,0
+C206,Employee,795000,0
+C207,Employee,535000,0
+C208,Employee,630000,0
+C209,Cash business,7700000,4450000
+C210,Employee,565000,0
+C211,Employee,795000,0
+C212,Employee,760000,0
+C213,Employee,835000,0
+C214,Employee,840000,0
+C215,Sole trader,605000,0
+C216,Sole trader,750000,0
+C217,Employee,845000,0
+C218,Employee,525000,0
+C219,Retiree,285000,0
+C220,Sole trader,605000,0
+C221,Employee,805000,0
+C222,Sole trader,795000,0
+C223,Employee,550000,0
+C224,Retiree,305000,0
+C225,Employee,720000,0
+C226,Retiree,210000,0
+C227,Employee,585000,0
+C228,Retiree,325000,0
+C229,Employee,530000,0
+C230,Cash business,2450000,1490000
+C231,Cash business,1550000,810000
+C232,Employee,715000,0
+C233,Employee,775000,0
+C234,Employee,465000,0
+C235,Sole trader,870000,0
+C236,Student,170000,0
+C237,Retiree,320000,0
+C238,Employee,705000,0
+C239,Student,180000,0
+C240,Employee,470000,0
+C241,Employee,815000,0
+C242,Student,185000,0
+C243,Employee,795000,0
+C244,Employee,495000,0
+C245,Student,210000,0
+C246,Employee,440000,0
+C247,Employee,790000,0
+C248,Employee,745000,0
+C249,Employee,460000,0
+C250,Student,220000,0
+C251,Retiree,225000,0
+C252,Sole trader,560000,0
+C253,Student,140000,0
+C254,Employee,520000,0
+C255,Sole trader,895000,0
+C256,Employee,520000,0
+C257,Student,130000,0
+C258,Cash business,1900000,1120000
+C259,Employee,800000,0
+C260,Employee,555000,0
+C261,Sole trader,660000,0
+C262,Employee,820000,0
+C263,Student,175000,0
+C264,Sole trader,640000,0
+C265,Employee,640000,0
+C266,Student,130000,0
+C267,Employee,550000,0
+C268,Sole trader,600000,0
+C269,Employee,750000,0
+C270,Employee,445000,0
+C271,Employee,725000,0
+C272,Student,160000,0
+C273,Student,190000,0
+C274,Employee,670000,0
+C275,Employee,740000,0
+C276,Employee,800000,0
+C277,Employee,510000,0
+C278,Employee,670000,0
+C279,Cash business,1700000,900000
+C280,Employee,470000,0
+C281,Cash business,8550000,4330000
+C282,Employee,750000,0
+C283,Retiree,220000,0
+C284,Student,155000,0
+C285,Student,175000,0
+C286,Student,205000,0
+C287,Student,130000,0
+C288,Student,215000,0
+C289,Employee,495000,0
+C290,Employee,605000,0
+C291,Employee,460000,0
+C292,Employee,665000,0
+C293,Employee,710000,0
+C294,Employee,675000,0
+C295,Student,215000,0
+C296,Retiree,285000,0
+C297,Sole trader,550000,0
+C298,Retiree,270000,0
+C299,Employee,625000,0
+C300,Employee,590000,0
+C301,Employee,790000,0
+C302,Employee,850000,0
+C303,Sole trader,875000,0
+C304,Employee,560000,0
+C305,Student,155000,0
+C306,Employee,505000,0
+C307,Student,165000,0
+C308,Sole trader,730000,0
+C309,Sole trader,965000,0
+C310,Employee,610000,0
+C311,Retiree,305000,0
+C312,Employee,510000,0
+C313,Employee,515000,0
+C314,Employee,655000,0
+C315,Employee,695000,0
+C316,Student,185000,0
+C317,Employee,810000,0
+C318,Student,210000,0
+C319,Retiree,235000,0
+C320,Sole trader,650000,0
+C321,Employee,605000,0
+C322,Retiree,285000,0
+C323,Retiree,210000,0
+C324,Employee,420000,0
+C325,Employee,825000,0
+C326,Sole trader,545000,0
+C327,Employee,645000,0
+C328,Cash business,1850000,930000
+C329,Employee,690000,0
+C330,Employee,720000,0
+C331,Student,145000,0
+C332,Employee,760000,0
+C333,Employee,690000,0
+C334,Retiree,310000,0
+C335,Employee,480000,0
+C336,Student,170000,0
+C337,Retiree,290000,0
+C338,Employee,425000,0
+C339,Retiree,265000,0
+C340,Student,130000,0
+C341,Employee,565000,0
+C342,Employee,840000,0
+C343,Employee,665000,0
+C344,Employee,730000,0
+C345,Cash business,2400000,1310000
+C346,Sole trader,645000,0
+C347,Employee,515000,0
+C348,Employee,615000,0
+C349,Employee,740000,0
+C350,Sole trader,695000,0
+C351,Cash business,8400000,4270000
+C352,Student,165000,0
+C353,Employee,630000,0
+C354,Employee,450000,0
+C355,Employee,450000,0
+C356,Sole trader,710000,0
+C357,Employee,710000,0
+C358,Employee,805000,0
+C359,Employee,535000,0
+C360,Sole trader,925000,0
+C361,Employee,855000,0
+C362,Employee,855000,0
+C363,Employee,620000,0
+C364,Employee,555000,0
+C365,Cash business,7900000,4070000
+C366,Student,145000,0
+C367,Employee,600000,0
+C368,Employee,605000,0
+C369,Sole trader,585000,0
+C370,Employee,600000,0
+C371,Employee,790000,0
+C372,Retiree,215000,0
+C373,Employee,695000,0
+C374,Student,130000,0
+C375,Retiree,270000,0
+C376,Cash business,2550000,1320000
+C377,Employee,500000,0
+C378,Employee,815000,0
+C379,Employee,595000,0
+C380,Cash business,1700000,890000
+C381,Employee,435000,0
+C382,Employee,550000,0
+C383,Sole trader,610000,0
+C384,Retiree,265000,0
+C385,Cash business,1600000,880000
+C386,Retiree,230000,0
+C387,Student,200000,0
+C388,Employee,725000,0
+C389,Cash business,2500000,1450000
+C390,Employee,715000,0
+C391,Cash business,9550000,5210000
+C392,Employee,485000,0
+C393,Employee,615000,0
+C394,Employee,460000,0
+C395,Employee,555000,0
+C396,Employee,470000,0
+C397,Employee,470000,0
+C398,Student,195000,0
+C399,Employee,555000,0
+C400,Retiree,305000,0

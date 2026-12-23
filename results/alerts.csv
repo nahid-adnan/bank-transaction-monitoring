@@ -1,0 +1,56 @@
+customer_id,check_name,points,hits,largest_aud,first_seen
+C020,Split cash deposits,3,3,43500.00,2026-02-06
+C020,Income far above profile,2,1,46362.00,2026-02-01
+C044,Income far above profile,2,1,33170.00,2026-04-01
+C055,Quiet account wakes up,2,1,15900.00,2026-05-01
+C056,Quiet account wakes up,2,1,14100.00,2026-04-27
+C071,Money passed straight on,3,1,52000.00,2026-03-28
+C071,Income far above profile,2,1,59430.00,2026-03-01
+C083,Income far above profile,2,1,20200.00,2026-05-01
+C083,Quiet account wakes up,2,1,20200.00,2026-05-15
+C104,Split cash deposits,3,3,40200.00,2026-01-19
+C104,Income far above profile,2,1,45100.00,2026-01-01
+C107,Income far above profile,2,1,24616.00,2026-03-01
+C110,Income far above profile,2,1,49476.00,2026-03-01
+C127,Money passed straight on,3,1,68500.00,2026-02-14
+C127,Income far above profile,2,1,73346.00,2026-02-01
+C131,Income far above profile,2,1,38796.00,2026-04-01
+C132,Income far above profile,2,1,18561.00,2026-04-01
+C139,Income far above profile,2,1,12100.00,2026-05-01
+C139,Quiet account wakes up,2,1,12100.00,2026-05-17
+C142,Money passed straight on,3,3,13900.00,2026-02-05
+C142,Income far above profile,2,1,23662.00,2026-03-01
+C166,Income far above profile,2,1,16869.00,2026-02-01
+C176,Money passed straight on,3,2,19800.00,2026-02-20
+C176,Income far above profile,2,2,22016.00,2026-02-01
+C182,Money passed straight on,3,3,18000.00,2026-02-06
+C182,Income far above profile,2,1,24092.00,2026-04-01
+C185,Income far above profile,2,1,19266.00,2026-04-01
+C192,Split cash deposits,3,3,38850.00,2026-02-01
+C192,Income far above profile,2,1,31913.00,2026-02-01
+C193,Split cash deposits,3,1,25500.00,2026-02-26
+C193,Income far above profile,2,1,31962.00,2026-02-01
+C204,Money passed straight on,3,2,22500.00,2026-01-21
+C204,Income far above profile,2,2,23541.00,2026-01-01
+C225,Quiet account wakes up,2,1,9600.00,2026-05-04
+C238,Quiet account wakes up,2,1,7200.00,2026-05-06
+C259,Money passed straight on,3,1,81000.00,2026-02-13
+C259,Income far above profile,2,1,88734.00,2026-02-01
+C268,Split cash deposits,3,3,39600.00,2026-03-02
+C268,Income far above profile,2,2,29519.00,2026-02-01
+C272,Money passed straight on,3,2,15900.00,2026-02-10
+C272,Income far above profile,2,2,17258.00,2026-02-01
+C273,Split cash deposits,3,4,43250.00,2026-01-19
+C273,Income far above profile,2,2,44974.00,2026-01-01
+C276,Split cash deposits,3,5,40300.00,2026-02-16
+C276,Income far above profile,2,2,47684.00,2026-02-01
+C285,Money passed straight on,3,3,21900.00,2026-02-05
+C285,Income far above profile,2,3,23572.00,2026-02-01
+C286,Income far above profile,2,1,15523.00,2026-04-01
+C289,Split cash deposits,3,3,43350.00,2026-01-19
+C289,Income far above profile,2,1,47920.00,2026-01-01
+C360,Split cash deposits,3,4,43000.00,2026-02-26
+C360,Income far above profile,2,2,44285.00,2026-02-01
+C374,Split cash deposits,3,3,43000.00,2026-01-20
+C374,Income far above profile,2,1,44068.00,2026-01-01
+C387,Income far above profile,2,1,18957.00,2026-02-01

@@ -1,0 +1,49 @@
+customer_id,pattern,needs_review,story
+C003,Busy cash business,0,"Regular takings, in line with the declared business"
+C020,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C031,Busy cash business,0,"Regular takings, in line with the declared business"
+C034,Busy cash business,0,"Regular takings, in line with the declared business"
+C038,Sold a car for cash,0,"One large deposit. A cash report is due, with no other concern"
+C044,Redundancy or insurance payout,0,One large payment from a known organisation
+C047,Sold a car for cash,0,"One large deposit. A cash report is due, with no other concern"
+C055,Quiet account wakes up,1,"No activity for over 90 days, then a large credit and repeated cash withdrawals"
+C056,Quiet account wakes up,1,"No activity for over 90 days, then a large credit and repeated cash withdrawals"
+C061,Busy cash business,0,"Regular takings, in line with the declared business"
+C071,House deposit,0,Family gift paid on to a conveyancer
+C083,Quiet account wakes up,1,"No activity for over 90 days, then a large credit and repeated cash withdrawals"
+C085,Busy cash business,0,"Regular takings, in line with the declared business"
+C104,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C107,Redundancy or insurance payout,0,One large payment from a known organisation
+C110,Redundancy or insurance payout,0,One large payment from a known organisation
+C127,House deposit,0,Family gift paid on to a conveyancer
+C131,Redundancy or insurance payout,0,One large payment from a known organisation
+C132,Income far above profile,1,"Many payments in one month, far above the income on file"
+C139,Quiet account wakes up,1,"No activity for over 90 days, then a large credit and repeated cash withdrawals"
+C142,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C166,Income far above profile,1,"Many payments in one month, far above the income on file"
+C176,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C182,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C184,Busy cash business,0,"Regular takings, in line with the declared business"
+C185,Sold a car for cash,0,"One large deposit. A cash report is due, with no other concern"
+C192,Slow split deposits,1,"Deposits under $10,000 spread five days apart"
+C193,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C200,Busy cash business,0,"Regular takings, in line with the declared business"
+C204,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C209,Busy cash business,0,"Regular takings, in line with the declared business"
+C225,Back from overseas,0,Own savings moved back after time away
+C238,Back from overseas,0,Own savings moved back after time away
+C259,House deposit,0,Family gift paid on to a conveyancer
+C268,Slow split deposits,1,"Deposits under $10,000 spread five days apart"
+C272,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C273,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C276,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C281,Busy cash business,0,"Regular takings, in line with the declared business"
+C285,Money passed straight on,1,"Large transfers in, almost all sent out within two days"
+C286,Income far above profile,1,"Many payments in one month, far above the income on file"
+C289,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C351,Busy cash business,0,"Regular takings, in line with the declared business"
+C360,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C365,Busy cash business,0,"Regular takings, in line with the declared business"
+C374,Split cash deposits,1,"Several deposits under $10,000 at different branches within a week"
+C387,Income far above profile,1,"Many payments in one month, far above the income on file"
+C391,Busy cash business,0,"Regular takings, in line with the declared business"

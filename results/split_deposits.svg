@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="t d">
+<title id="t">5 cash deposits, each under $10,000, that add up to $43,500</title>
+<desc id="d">4 Feb Hills $8,000; 5 Feb North $9,650; 6 Feb Central $8,350; 8 Feb Harbour $9,500; 9 Feb Hills $8,000. Fictional customer C020.</desc>
+<style>text{font-family:Segoe UI,system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#102d42}.m{fill:#425d6e;font-size:15px}.v{font-size:17px;font-weight:700}</style>
+<rect width="880" height="420" rx="12" fill="#fff" stroke="#d9e2e4"/>
+<text x="36" y="46" font-size="24" font-weight="700">No single deposit reaches $10,000. Together they make $43,500.</text>
+<text class="m" x="36" y="74">Fictional customer C020, a retiree who told the bank to expect no regular cash</text>
+<path d="M62 330V179.8Q62 175.8 66 175.8H166Q170 175.8 170 179.8V330Z" fill="#1f6fb5"/>
+<text class="v" x="116.0" y="201.8" text-anchor="middle" style="fill:#fff">$8,000</text>
+<text class="v" x="116.0" y="356" text-anchor="middle" style="font-size:15px">4 Feb</text>
+<text class="m" x="116.0" y="376" text-anchor="middle">Hills</text>
+<path d="M230 330V148.0Q230 144.0 234 144.0H334Q338 144.0 338 148.0V330Z" fill="#1f6fb5"/>
+<text class="v" x="284.0" y="170.0" text-anchor="middle" style="fill:#fff">$9,650</text>
+<text class="v" x="284.0" y="356" text-anchor="middle" style="font-size:15px">5 Feb</text>
+<text class="m" x="284.0" y="376" text-anchor="middle">North</text>
+<path d="M398 330V173.1Q398 169.1 402 169.1H502Q506 169.1 506 173.1V330Z" fill="#1f6fb5"/>
+<text class="v" x="452.0" y="195.1" text-anchor="middle" style="fill:#fff">$8,350</text>
+<text class="v" x="452.0" y="356" text-anchor="middle" style="font-size:15px">6 Feb</text>
+<text class="m" x="452.0" y="376" text-anchor="middle">Central</text>
+<path d="M566 330V150.9Q566 146.9 570 146.9H670Q674 146.9 674 150.9V330Z" fill="#1f6fb5"/>
+<text class="v" x="620.0" y="172.9" text-anchor="middle" style="fill:#fff">$9,500</text>
+<text class="v" x="620.0" y="356" text-anchor="middle" style="font-size:15px">8 Feb</text>
+<text class="m" x="620.0" y="376" text-anchor="middle">Harbour</text>
+<path d="M734 330V179.8Q734 175.8 738 175.8H838Q842 175.8 842 179.8V330Z" fill="#1f6fb5"/>
+<text class="v" x="788.0" y="201.8" text-anchor="middle" style="fill:#fff">$8,000</text>
+<text class="v" x="788.0" y="356" text-anchor="middle" style="font-size:15px">9 Feb</text>
+<text class="m" x="788.0" y="376" text-anchor="middle">Hills</text>
+<path d="M36 330H844" stroke="#afc2cb"/>
+<path d="M36 137.3H844" stroke="#c2521f" stroke-width="2" stroke-dasharray="7 5"/>
+<text class="m" x="844" y="128.3" text-anchor="end">Single cash amount that needs a report: $10,000</text>
+</svg>

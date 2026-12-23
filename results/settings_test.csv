@@ -1,0 +1,6 @@
+version,datasets,split_found,split_missed,split_false_alarms,queue_found,queue_missed,queue_false_alarms
+"First version, 7 days",20,163,37,240,480,0,442
+"Compared with expected cash, 7 days",20,163,37,232,480,0,434
+"Compared with expected cash, 14 days",20,200,0,37,480,0,239
+"Compared with expected cash, 21 days",20,200,0,1,480,0,203
+"Compared with expected cash, 28 days",20,200,0,0,480,0,202

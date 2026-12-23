@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank transaction monitoring | Review queue</title>
+<style>
+:root{color-scheme:light;--ink:#102d42;--soft:#425d6e;--line:#d9e2e4;--in:#1f6fb5;--out:#c2521f}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1180px;padding:24px 4%;margin:auto}header{background:var(--ink);color:#fff;border-top:6px solid #5aa9e6}
+h1{font-size:clamp(25px,4.5vw,44px);letter-spacing:-.035em;line-height:1.08;margin:12px 0}h2{margin:0 0 6px;font-size:21px}p{margin:4px 0 14px}
+header p{color:#cfdee6}header small{color:#a9d4f5;letter-spacing:.09em;font-weight:bold}section,article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:17px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{padding:16px}article b{display:block;font-size:clamp(22px,3vw,31px);letter-spacing:-.03em}
+small,footer,label,summary{color:var(--soft)}button,select,input{padding:9px 12px;border:1px solid #afc2cb;background:#fff;border-radius:6px;font:inherit;color:inherit}button{cursor:pointer}
+button:hover{background:var(--ink);color:#fff}:focus-visible{outline:3px solid #5aa9e6;outline-offset:2px}input{max-width:150px}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.bar small{margin-left:auto}.scroll{max-height:330px;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e9ec}th{background:#eaf0f2;position:sticky;top:0;white-space:nowrap}.n{text-align:right;white-space:nowrap}
+td button{font-weight:700;padding:4px 10px}tr.active td{background:#e6f0f9}
+#case{border-left:4px solid var(--in);padding:14px 18px;background:#f6f9fb;margin-top:16px}#case h3{margin:0 0 2px;font-size:19px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}.note b{display:block;margin-bottom:4px}.note p{margin:3px 0}
+#plot{position:relative}#plot svg{display:block;width:100%;height:auto}#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
+#answer{margin-top:10px;font-weight:600}footer{font-size:14px;margin-bottom:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}article,section{padding:12px}article{margin:0}body{font-size:15px}.wide{display:none}th,td{padding:9px 7px}}
+</style></head>
+<body><header><div><small>TRANSACTION MONITORING &nbsp;/&nbsp; JAN–JUN 2026 &nbsp;/&nbsp; AUD</small>
+<h1>Which customers need a closer look?</h1><p id="lead"></p></div></header>
+<main><div id="kpis" class="grid"></div>
+<section><h2>Review queue</h2><p>An alert is a reason to look. It is not proof. Open a customer, read the note and decide what you would do, then show the answer.</p>
+<div class="bar"><label>Check <select id="filter"><option>All checks</option><option>Split cash deposits</option><option>Money passed straight on</option><option>Quiet account wakes up</option><option>Income far above profile</option></select></label>
+<label>Find <input id="search" type="search" placeholder="Customer ID" autocomplete="off"></label><button id="reset">Reset</button><small id="count" aria-live="polite"></small></div>
+<div class="scroll" tabindex="0" aria-label="Review queue table"><table><thead><tr><th>Open</th><th class="wide">Customer type</th><th class="n">Points</th><th>Why</th><th class="n">Largest alert</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="case" aria-live="polite"></div></section>
+<section><h2>Did the checks get better?</h2><p>The first version used the same limits for everyone. The final version also asks what is normal for this customer. Found and missed are counted against the planted patterns.</p>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>Check</th><th class="n">Flagged</th><th class="n">Found</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead><tbody id="versions"></tbody></table></div></section>
+<section><h2>Cash reports due</h2><p>One cash transaction of $10,000 or more needs a report within 10 business days, even when nothing looks wrong.</p>
+<div class="scroll"><table><thead><tr><th>Customer</th><th>Date</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody id="reports"></tbody></table></div></section>
+<footer><details><summary>Definitions and limits</summary><p>All customers and transactions are fictional. Split cash deposits: three or more deposits under $10,000 that reach $10,000 within 21 days and are above 1.5 times the cash the customer told the bank to expect. Money passed straight on: a transfer of $5,000 or more, at least half a month of declared income, with 90% sent out within 48 hours. Quiet account: 90 days without activity, then a credit of $5,000 or more. Income above profile: one month of credits above three times the declared amount and at least $5,000.</p><p>The suspicious patterns were planted using the same ideas as the checks, so these results show that the code works. They do not show how well it would find real crime.</p></details></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),cash=v=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0}).format(v/100);
+const names={salary:'Salary',pension:'Pension',transfer_in:'Transfer in',transfer_out:'Transfer out',card_purchase:'Card purchase',cash_deposit:'Cash deposit',cash_withdrawal:'Cash withdrawal'};
+const when=t=>new Date(t.slice(0,10)+'T00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+const v=n=>data.versions.find(x=>x.check===n);
+el('lead').textContent=data.customers+' fictional customers · '+data.transactions.toLocaleString('en-AU')+' transactions · No real bank data';
+el('kpis').innerHTML=[['Customers to review',data.cases.length+' of '+data.customers],['Alerts on two checks',data.cases.filter(c=>c.reasons.length>1).length],['Cash reports due',data.reports.length],['Fewer false alarms',v('Whole review queue, first version').false_alarms+' → '+v('Whole review queue, final version').false_alarms]].map(([k,x])=>'<article><small>'+k+'</small><b>'+x+'</b></article>').join('');
+el('versions').innerHTML=data.versions.map(r=>'<tr><td>'+r.check+'</td><td class="n">'+r.flagged+'</td><td class="n">'+r.found+'</td><td class="n">'+r.missed+'</td><td class="n">'+r.false_alarms+'</td></tr>').join('');
+el('reports').innerHTML=data.reports.map(r=>'<tr><td>'+r.customer_id+'</td><td>'+when(r.txn_time)+'</td><td>'+names[r.kind]+'</td><td class="n">'+cash(r.amount_cents)+'</td></tr>').join('');
+function plot(c){
+ const W=1060,H=250,mid=132,start=Date.parse('2026-01-01T00:00Z'),span=181*864e5,x=t=>44+(Date.parse(t.replace(' ','T')+'Z')-start)/span*(W-60);
+ const credit=k=>['salary','pension','transfer_in','cash_deposit'].includes(k),split=c.reasons.includes('Split cash deposits');
+ const max=Math.max(split?1.1e6:0,...c.txns.map(t=>t[2])),y=a=>a/max*108;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Money in and out for '+c.id+', January to June 2026">';
+ ['Jan','Feb','Mar','Apr','May','Jun'].forEach((m,i)=>{const p=x('2026-0'+(i+1)+'-01 00:00');s+='<path d="M'+p+' 18V240" stroke="#e2e9ec"/><text x="'+(p+5)+'" y="246" font-size="13" fill="#425d6e">'+m+'</text>'});
+ if(split){const p=mid-y(1e6);s+='<path d="M44 '+p+'H'+(W-16)+'" stroke="#425d6e" stroke-dasharray="6 5"/><text x="'+(W-16)+'" y="'+(p-5)+'" text-anchor="end" font-size="13" fill="#425d6e">$10,000</text>'}
+ [0,1].forEach(f=>c.txns.forEach((t,i)=>{if(t[4]!==f)return;const h=Math.max(2,y(t[2])),up=credit(t[1]);s+='<rect data-i="'+i+'" x="'+(x(t[0])-3).toFixed(1)+'" y="'+(up?mid-h:mid).toFixed(1)+'" width="6" height="'+h.toFixed(1)+'" rx="2" fill="var(--'+(up?'in':'out')+')" opacity="'+(f?1:.28)+'" stroke="#fff" stroke-width="'+(f?1:0)+'"/>'}));
+ return s+'<path d="M44 '+mid+'H'+(W-16)+'" stroke="#8fa5b0"/></svg><div id="tip"></div>';
+}
+function show(c){
+ el('case').innerHTML='<h3>'+c.id+' · '+c.segment+'</h3><small>'+cash(c.declared)+' a month on file · '+c.points+' points</small>'+
+ '<div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span><span>Strong colour: part of an alert. Pale: everything else.</span></div><div id="plot">'+plot(c)+'</div>'+
+ c.notes.map(n=>'<div class="note"><b>'+n.check+'</b><p>'+n.seen+'</p><p><small>Could be innocent:</small> '+n.innocent+'</p><p><small>Check next:</small> '+n.next+'</p></div>').join('')+
+ '<button id="reveal" aria-expanded="false">Show the answer</button><div id="answer" hidden></div>';
+ el('reveal').onclick=()=>{const a=el('answer');a.hidden=!a.hidden;el('reveal').textContent=a.hidden?'Show the answer':'Hide the answer';el('reveal').setAttribute('aria-expanded',String(!a.hidden));a.textContent=(c.real?'⚑ Planted pattern: ':'✓ Honest customer: ')+c.answer+'.'};
+ const box=el('plot'),tip=el('tip'),svg=box.querySelector('svg');
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),k=1060/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;let best=null,d=14;
+  svg.querySelectorAll('rect').forEach(q=>{const cx=+q.getAttribute('x')+3,up=+q.getAttribute('y')<131.9,g=Math.abs(cx-px)+(up===(py<132)?0:20)-(c.txns[q.dataset.i][4]?2:0);if(g<d){d=g;best=q}});
+  if(!best){tip.style.display='none';return}const t=c.txns[best.dataset.i];tip.textContent=when(t[0])+' · '+names[t[1]]+' · '+cash(t[2])+(t[3]?' · '+t[3]:'');tip.style.display='block';
+  tip.style.left=Math.min(Math.max(0,e.clientX-r.left+12),r.width-tip.offsetWidth)+'px';tip.style.top=Math.max(0,e.clientY-r.top-38)+'px'};
+ svg.onpointerleave=()=>tip.style.display='none';
+ document.querySelectorAll('#rows tr').forEach(r=>r.classList.toggle('active',r.dataset.id===c.id));
+}
+function draw(){
+ const f=el('filter').value,q=el('search').value.toUpperCase().trim(),rows=data.cases.filter(c=>c.id.includes(q)&&(f==='All checks'||c.reasons.includes(f)));
+ el('count').textContent=rows.length+' of '+data.cases.length+' customers';el('rows').innerHTML='';
+ for(const c of rows){const tr=document.createElement('tr');tr.dataset.id=c.id;tr.innerHTML='<td><button>'+c.id+'</button></td><td class="wide">'+c.segment+'</td><td class="n">'+c.points+'</td><td>'+c.reasons.join(' + ')+'</td><td class="n">'+cash(c.largest)+'</td>';tr.querySelector('button').onclick=()=>show(c);el('rows').append(tr)}
+ if(rows.length)show(rows[0]);else el('case').textContent='No customers match. Try another ID or press Reset.';
+}
+el('filter').onchange=draw;el('search').oninput=draw;el('reset').onclick=()=>{el('search').value='';el('filter').selectedIndex=0;draw()};draw();
+</script></body></html>

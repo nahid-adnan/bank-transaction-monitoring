@@ -1,0 +1,35 @@
+customer_id,segment,points,checks,reasons,largest_aud,first_seen
+C259,Employee,5,2,Money passed straight on + Income far above profile,88734.00,2026-02-01
+C127,Employee,5,2,Money passed straight on + Income far above profile,73346.00,2026-02-01
+C071,Employee,5,2,Money passed straight on + Income far above profile,59430.00,2026-03-01
+C289,Employee,5,2,Split cash deposits + Income far above profile,47920.00,2026-01-01
+C276,Employee,5,2,Split cash deposits + Income far above profile,47684.00,2026-02-01
+C020,Retiree,5,2,Split cash deposits + Income far above profile,46362.00,2026-02-01
+C104,Sole trader,5,2,Split cash deposits + Income far above profile,45100.00,2026-01-01
+C273,Student,5,2,Split cash deposits + Income far above profile,44974.00,2026-01-01
+C360,Sole trader,5,2,Split cash deposits + Income far above profile,44285.00,2026-02-01
+C374,Student,5,2,Split cash deposits + Income far above profile,44068.00,2026-01-01
+C268,Sole trader,5,2,Split cash deposits + Income far above profile,39600.00,2026-02-01
+C192,Sole trader,5,2,Split cash deposits + Income far above profile,38850.00,2026-02-01
+C193,Employee,5,2,Split cash deposits + Income far above profile,31962.00,2026-02-01
+C182,Employee,5,2,Money passed straight on + Income far above profile,24092.00,2026-02-06
+C142,Employee,5,2,Money passed straight on + Income far above profile,23662.00,2026-02-05
+C285,Student,5,2,Money passed straight on + Income far above profile,23572.00,2026-02-01
+C204,Student,5,2,Money passed straight on + Income far above profile,23541.00,2026-01-01
+C176,Retiree,5,2,Money passed straight on + Income far above profile,22016.00,2026-02-01
+C272,Student,5,2,Money passed straight on + Income far above profile,17258.00,2026-02-01
+C083,Retiree,4,2,Income far above profile + Quiet account wakes up,20200.00,2026-05-01
+C139,Retiree,4,2,Income far above profile + Quiet account wakes up,12100.00,2026-05-01
+C110,Employee,2,1,Income far above profile,49476.00,2026-03-01
+C131,Employee,2,1,Income far above profile,38796.00,2026-04-01
+C044,Employee,2,1,Income far above profile,33170.00,2026-04-01
+C107,Employee,2,1,Income far above profile,24616.00,2026-03-01
+C185,Employee,2,1,Income far above profile,19266.00,2026-04-01
+C387,Student,2,1,Income far above profile,18957.00,2026-02-01
+C132,Student,2,1,Income far above profile,18561.00,2026-04-01
+C166,Student,2,1,Income far above profile,16869.00,2026-02-01
+C055,Employee,2,1,Quiet account wakes up,15900.00,2026-05-01
+C286,Student,2,1,Income far above profile,15523.00,2026-04-01
+C056,Employee,2,1,Quiet account wakes up,14100.00,2026-04-27
+C225,Employee,2,1,Quiet account wakes up,9600.00,2026-05-04
+C238,Employee,2,1,Quiet account wakes up,7200.00,2026-05-06
