@@ -12,6 +12,14 @@ All customers and transactions are fictional. The project contains no real bank 
 
 Save the dashboard as an HTML file and open it on your computer. If you see code, use **Code → Download ZIP** on GitHub, extract the archive and open `results/dashboard.html`. No installation or internet connection is needed. Try opening C259, decide what you would do, then select **Show the answer**.
 
+## Power BI version
+
+The same data in four interactive pages. Move three sliders and the split-deposit check runs again on all 400 customers in DAX. The charts use the free Deneb add-on, so open the file while online.
+
+**[Download the Power BI file](power-bi/bank-transaction-monitoring.pbix)**
+
+![Power BI page with three sliders: the rule finds all 10 customers who split their cash and flags no honest customer](power-bi/preview.jpg)
+
 ## Findings
 
 | Question | Result | What it means |
